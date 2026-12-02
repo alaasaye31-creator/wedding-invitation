@@ -463,7 +463,6 @@
 
     <div class="container">
         <header class="hero-section">
-            <!-- تم تعديل الآية بحيث يظهر قوس البداية والنهاية بشكل متناسق وصحيح -->
             <p class="bismillah">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا<br>لِّتَسْكُنُوا إِلَيْهَا ﴾</p>
             
             <div class="photo-frame">
@@ -485,11 +484,11 @@
                 <div class="families-grid">
                     <div class="family-box">
                         <span>والد العريس</span>
-                        <strong>الحاج/ محمد السمان</strong>
+                        <strong>الحاج محمد السمان</strong>
                     </div>
                     <div class="family-box">
                         <span>والد العروسة</span>
-                        <strong>الحاج/ سيد احمد عباس</strong>
+                        <strong>الحاج سيد احمد عباس</strong>
                     </div>
                 </div>
                 <p class="verse-text">
@@ -513,7 +512,7 @@
                     منطقة العوامية، بمدخل شارع شيراتون، بجوار كافيه مارينا وأمام بوابة فندق شتايجنبرجر أشتي - الأقصر
                 </p>
 
-                <a href="https://www.google.com/maps/search/?api=1&query=Royal+Hall+Luxor+Al+Awameya+Sheraton+Street" target="_blank" class="btn-gold">
+                <a href="https://www.google.com/maps/search/?api=1&query=25.6914,32.6422" target="_blank" class="btn-gold">
                     📍 موقع القاعة على الخريطة
                 </a>
             </section>
@@ -594,17 +593,17 @@
                 <form class="rsvp-form" id="rsvpForm" onsubmit="submitRSVP(event)">
                     <input type="text" id="guestName" placeholder="الاسم الكريم" required>
                     <select id="guestCount">
-                        <option value="1">فرد واحد</option>
-                        <option value="2">فردين</option>
-                        <option value="3">عائلة (3 أفراد)</option>
-                        <option value="4">عائلة (4 أفراد أو أكثر)</option>
+                        <option value="فرد واحد">فرد واحد</option>
+                        <option value="فردين">فردين</option>
+                        <option value="عائلة (3 أفراد)">عائلة (3 أفراد)</option>
+                        <option value="عائلة (4 أفراد أو أكثر)">عائلة (4 أفراد أو أكثر)</option>
                     </select>
                     <textarea id="guestMsg" rows="2" placeholder="اترك تهنئة جميلة لأحمد وضحى..."></textarea>
-                    <button type="submit" class="btn-gold" style="width: 100%; margin-top: 5px;">تأكيد الحضور</button>
+                    <button type="submit" class="btn-gold" style="width: 100%; margin-top: 5px;">تأكيد الحضور وإرسال التهنئة</button>
                 </form>
 
                 <div class="rsvp-success" id="rsvpSuccess">
-                    شكراً لتأكيد حضورك! في انتظار تشريفكم لنا يوم الفرح 🤍
+                    شكراً لتأكيد حضورك وتهنئتك الجميلة! في انتظار تشريفكم لنا يوم الفرح 🤍
                 </div>
             </section>
 
@@ -645,9 +644,9 @@
             }
         }
 
-        const weddingDate = new Date("December 10, 2026 16:00:00").getTime();
+        const weddingDate = new Date("2026-12-10T16:00:00+02:00").getTime();
 
-        setInterval(function() {
+        function updateCountdown() {
             const now = new Date().getTime();
             const distance = weddingDate - now;
 
@@ -656,13 +655,33 @@
                 document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
                 document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
                 document.getElementById("seconds").innerText = Math.floor((distance % (1000 * 60)) / 1000);
+            } else {
+                document.getElementById("days").innerText = "00";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("minutes").innerText = "00";
+                document.getElementById("seconds").innerText = "00";
             }
-        }, 1000);
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
 
         function submitRSVP(e) {
             e.preventDefault();
+            const name = document.getElementById('guestName').value.trim();
+            const count = document.getElementById('guestCount').value;
+            const msg = document.getElementById('guestMsg').value.trim();
+
             document.getElementById('rsvpForm').style.display = 'none';
             document.getElementById('rsvpSuccess').style.display = 'block';
+
+            const phone = "201113525009";
+            const text = `🎉 *تأكيد حضور وتهنئة زفاف أحمد & ضحى*%0A` +
+                         `👤 *الاسم:* ${encodeURIComponent(name)}%0A` +
+                         `👥 *عدد الحضور:* ${encodeURIComponent(count)}%0A` +
+                         (msg ? `💌 *التهنئة:* ${encodeURIComponent(msg)}` : '');
+
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
         }
     </script>
 </body>
