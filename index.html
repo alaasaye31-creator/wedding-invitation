@@ -342,18 +342,11 @@
             box-shadow: 0 6px 18px rgba(78, 19, 26, 0.35);
         }
 
-        .countdown-subtitle {
-            font-size: 0.9rem;
-            color: var(--gold-light);
-            margin-top: -6px;
-            margin-bottom: 6px;
-        }
-
         .countdown-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 10px;
-            margin-top: 12px;
+            margin-top: 15px;
         }
 
         .time-box {
@@ -526,7 +519,6 @@
 
             <section class="card-burgundy">
                 <h2 class="card-title">العد التنازلي للفرحة</h2>
-                <p class="countdown-subtitle">حتى يوم الخميس ١٠ ديسمبر ٢٠٢٦ • الساعة ٤:٠٠ مساءً</p>
                 <div class="countdown-grid">
                     <div class="time-box">
                         <span id="days">00</span>
@@ -652,6 +644,7 @@
             }
         }
 
+        // الخميس 10 شهر 12 سنة 2026 الساعة 4:00 مساءً (16:00)
         const weddingDate = new Date("2026-12-10T16:00:00").getTime();
 
         function updateCountdown() {
@@ -684,15 +677,12 @@
             document.getElementById('rsvpSuccess').style.display = 'block';
 
             const phone = "201113525009";
-            const message = [
-                "تأكيد حضور وتهنئة زفاف أحمد وضحى",
-                `الاسم: ${name}`,
-                `عدد الحضور: ${count}`,
-                msg ? `التهنئة: ${msg}` : ""
-            ].filter(Boolean).join("\n");
+            const text = `🎉 *تأكيد حضور وتهنئة زفاف أحمد & ضحى*%0A` +
+                         `👤 *الاسم:* ${encodeURIComponent(name)}%0A` +
+                         `👥 *عدد الحضور:* ${encodeURIComponent(count)}%0A` +
+                         (msg ? `💌 *التهنئة:* ${encodeURIComponent(msg)}` : '');
 
-            const url = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(message)}`;
-            window.open(url, "_blank");
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
         }
     </script>
 </body>
